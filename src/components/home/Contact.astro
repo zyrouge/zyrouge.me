@@ -2,8 +2,8 @@
 import { ExternalUrls } from "@/core/urls";
 ---
 
-<div class="u-container w-full u-flex justify-between! overflow-clip">
-    <div class="py-24 sm:py-32">
+<div class="u-container w-full flex flex-col-reverse lg:flex-row justify-between items-center gap-12 py-20 lg:py-0 text-center lg:text-left overflow-clip">
+    <div class="lg:py-32">
         <p class="pb-0.5">I'm open for various opportunities!</p>
         <p class="pb-4">Feel free to reach out to me via</p>
         <a
@@ -13,12 +13,12 @@ import { ExternalUrls } from "@/core/urls";
             {ExternalUrls.mail.replace(/^mailto:/, "")}
         </a>
     </div>
-    <div class="hidden lg:block relative">
+    <div class="relative">
         <div class="[clip-path:circle()]">
             <a href={ExternalUrls.github}>
                 <img
                     src="https://avatars.githubusercontent.com/u/50770114"
-                    class="h-56 w-auto"
+                    class="h-56 w-56 aspect-auto"
                 />
             </a>
         </div>
