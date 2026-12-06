@@ -89,99 +89,11 @@ const animateHero = () => {
     });
 };
 
-const animateProjects = () => {
-    const projectItemElements = [...document.querySelectorAll("#project-item")];
-    projectItemElements.forEach((itemElement) => {
-        const spacerElement = itemElement.querySelector(
-            "#project-item-spacer",
-        )!;
-        const logoElement = itemElement.querySelector("#project-item-logo")!;
-        const descriptionElement = itemElement.querySelector(
-            "#project-item-description",
-        )!;
-        const linkElementContainer = itemElement.querySelector(
-            "#project-item-link-container",
-        )!;
-        const tagsElementContainer = itemElement.querySelector(
-            "#project-item-tags-container",
-        )!;
-        const timeline = gsap.timeline({
-            defaults: {
-                duration: 0.3,
-            },
-            scrollTrigger: {
-                trigger: itemElement,
-                start: "top top",
-                toggleActions: "play reverse play reverse",
-                scrub: true,
-                pin: true,
-            },
-        });
-        timeline.fromTo(
-            logoElement,
-            {
-                scale: () => (document.body.clientWidth < 640 ? 1.1 : 1.5),
-                translateY:
-                    spacerElement.clientHeight +
-                    descriptionElement.clientHeight +
-                    linkElementContainer.clientHeight +
-                    tagsElementContainer.clientHeight,
-            },
-            {
-                scale: 1,
-                translateY: 0,
-            },
-        );
-        timeline.fromTo(
-            descriptionElement,
-            {
-                scale: 1.05,
-                autoAlpha: 0,
-                translateY: descriptionElement.clientHeight / 2,
-            },
-            {
-                scale: 1,
-                autoAlpha: 1,
-                translateY: 0,
-                delay: 0.1,
-            },
-        );
-        timeline.fromTo(
-            linkElementContainer,
-            {
-                scale: 1.05,
-                autoAlpha: 0,
-                translateY: linkElementContainer.clientHeight / 2,
-            },
-            {
-                scale: 1,
-                autoAlpha: 1,
-                translateY: 0,
-            },
-        );
-        timeline.fromTo(
-            tagsElementContainer,
-            {
-                scale: 1.05,
-                autoAlpha: 0,
-                translateY: tagsElementContainer.clientHeight / 2,
-            },
-            {
-                scale: 1,
-                autoAlpha: 1,
-                translateY: 0,
-            },
-        );
-        timeline.add(() => {}, "+=0.5");
-    });
-};
-
 gsap.registerPlugin(ScrollTrigger);
 
 document.addEventListener("DOMContentLoaded", () => {
     animateSplash();
     animateHero();
-    animateProjects();
 });
 
 export {};
