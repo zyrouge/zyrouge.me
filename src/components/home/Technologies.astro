@@ -1,103 +1,62 @@
 ---
 import { StaticAssets } from "@/core/urls";
+import TechnologyCategory from "@/components/home/TechnologyCategory.astro";
 import TechnologyItem from "@/components/home/TechnologyItem.astro";
 ---
 
-<div
-    class="pt-4 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4"
-    id="technologies"
->
-    <TechnologyItem
-        name="Node.js"
-        image={StaticAssets.nodejs}
-        type="Language"
-    />
-    <TechnologyItem
-        name="JavaScript"
-        image={StaticAssets.javascript}
-        type="Language"
-    />
-    <TechnologyItem
-        name="Typescript"
-        image={StaticAssets.typescript}
-        type="Language"
-    />
-    <TechnologyItem name="Go" image={StaticAssets.golang} type="Language" />
-    <TechnologyItem name="Dart" image={StaticAssets.dart} type="Language" />
-    <TechnologyItem name="Kotlin" image={StaticAssets.kotlin} type="Language" />
-    <TechnologyItem name="Java" image={StaticAssets.java} type="Language" />
-    <TechnologyItem name="HTML" image={StaticAssets.html} type="Language" />
-    <TechnologyItem name="CSS" image={StaticAssets.css} type="Language" />
-    <TechnologyItem name="Bash" image={StaticAssets.bash} type="Language" />
-
-    <TechnologyItem
-        name="Flutter"
-        image={StaticAssets.flutter}
-        type="App Framework"
-    />
-    <TechnologyItem
-        name="Jetpack Compose"
-        image={StaticAssets.jetpackCompose}
-        type="App Framework"
-    />
-    <TechnologyItem
-        name="Electron"
-        image={StaticAssets.electron}
-        type="App Framework"
-    />
-    <TechnologyItem name="Vue" image={StaticAssets.vue} type="UI Framework" />
-    <TechnologyItem
-        name="Tailwind CSS"
-        image={StaticAssets.tailwindcss}
-        type="CSS Framework"
-    />
-    <TechnologyItem
-        name="PostgreSQL"
-        image={StaticAssets.postgresql}
-        type="Database"
-    />
-    <TechnologyItem name="SQLite" image={StaticAssets.sqlite} type="Database" />
-
-    <TechnologyItem
-        name="Windows"
-        image={StaticAssets.windows}
-        type="Operating System"
-    />
-    <TechnologyItem
-        name="Linux"
-        image={StaticAssets.linux}
-        type="Operating System"
-    />
-    <TechnologyItem
-        name="Git"
-        image={StaticAssets.git}
-        type="Version Control"
-    />
-    <TechnologyItem name="VS Code" image={StaticAssets.vscode} type="Editor" />
-    <TechnologyItem
-        name="IntelliJ IDEA"
-        image={StaticAssets.intellijIdea}
-        type="IDE"
-    />
-    <TechnologyItem
-        name="Android Studio"
-        image={StaticAssets.androidStudio}
-        type="IDE"
-    />
-    <TechnologyItem
-        name="Figma"
-        image={StaticAssets.figma}
-        type="Graphic Design"
-        shrinkImage={true}
-    />
-    <TechnologyItem
-        name="Podman"
-        image={StaticAssets.podman}
-        type="Containerization"
-    />
-    <TechnologyItem
-        name="DBeaver"
-        image={StaticAssets.dbeaver}
-        type="Database Tool"
-    />
+<div class="u-container u-container-h relative overflow-clip" id="technologies">
+    <p class="text-3xl font-black">What do I usually use?</p>
+    <TechnologyCategory title="Languages">
+        <TechnologyItem name="Node.js" image={StaticAssets.nodejs} />
+        <TechnologyItem name="JavaScript" image={StaticAssets.javascript} />
+        <TechnologyItem name="Typescript" image={StaticAssets.typescript} />
+        <TechnologyItem name="Go" image={StaticAssets.golang} />
+        <TechnologyItem name="Dart" image={StaticAssets.dart} />
+        <TechnologyItem name="Kotlin" image={StaticAssets.kotlin} />
+        <TechnologyItem name="Java" image={StaticAssets.java} />
+        <TechnologyItem name="HTML" image={StaticAssets.html} />
+        <TechnologyItem name="CSS" image={StaticAssets.css} />
+        <TechnologyItem name="Bash" image={StaticAssets.bash} />
+    </TechnologyCategory>
+    <TechnologyCategory title="Frameworks">
+        <TechnologyItem name="Flutter" image={StaticAssets.flutter} />
+        <TechnologyItem
+            name="Jetpack Compose"
+            image={StaticAssets.jetpackCompose}
+        />
+        <TechnologyItem name="Electron" image={StaticAssets.electron} />
+        <TechnologyItem name="Vue" image={StaticAssets.vue} />
+        <TechnologyItem name="Tailwind CSS" image={StaticAssets.tailwindcss} />
+    </TechnologyCategory>
+    <TechnologyCategory title="Databases">
+        <TechnologyItem name="PostgreSQL" image={StaticAssets.postgresql} />
+        <TechnologyItem name="SQLite" image={StaticAssets.sqlite} />
+        <TechnologyItem name="Redis" image={StaticAssets.redis} />
+    </TechnologyCategory>
+    <TechnologyCategory title="Tools">
+        <TechnologyItem name="Git" image={StaticAssets.git} />
+        <TechnologyItem name="VS Code" image={StaticAssets.vscode} />
+        <TechnologyItem
+            name="IntelliJ IDEA"
+            image={StaticAssets.intellijIdea}
+        />
+        <TechnologyItem
+            name="Android Studio"
+            image={StaticAssets.androidStudio}
+        />
+        <TechnologyItem
+            name="Figma"
+            image={StaticAssets.figma}
+            shrinkImage={true}
+        />
+        <TechnologyItem name="Podman" image={StaticAssets.podman} />
+        <TechnologyItem name="DBeaver" image={StaticAssets.dbeaver} />
+    </TechnologyCategory>
+    <TechnologyCategory title="Operating Systems">
+        <TechnologyItem name="Windows" image={StaticAssets.windows} />
+        <TechnologyItem name="Linux" image={StaticAssets.linux} />
+    </TechnologyCategory>
+    <div>
+        <div class="absolute -z-1 right-0 top-0 bottom-0 w-[25%] translate-x-[25%] translate-y-[50%] scale-150 rounded-full bg-primary-950/50 blur-3xl"></div>
+    </div>
 </div>

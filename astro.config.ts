@@ -22,6 +22,12 @@ export default defineConfig({
             cssVariable: "--font-inter",
             weights: ["400", "700", "900"],
         },
+        {
+            provider: fontProviders.google(),
+            name: "Playfair Display",
+            cssVariable: "--font-playfair-display",
+            weights: ["400", "700", "900"],
+        },
     ],
     output: "static",
     compressHTML: true,

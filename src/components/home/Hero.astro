@@ -9,8 +9,8 @@ import HeroParticles from "@/components/home/HeroParticles.astro";
 <div class="relative" id="hero">
     <div
         class:list={[
-            "absolute -z-10 left-0 right-0 top-0 bottom-0 pointer-events-none",
-            "flex justify-end items-center pr-32",
+            "absolute -z-10 left-0 right-0 top-0 bottom-0 pointer-events-none overflow-clip",
+            "flex justify-end items-center pr-24",
         ]}
     >
         <HeroParticles />
@@ -21,17 +21,14 @@ import HeroParticles from "@/components/home/HeroParticles.astro";
                 A passionate
             </HeroText>
             <HeroText type="keyword" index={1}>
-                <span class="text-primary-500">Full-stack Developer</span>,
-            </HeroText>
-            <HeroText type="keyword" index={2}>
                 <span class="text-primary-500">Software Developer</span>,
             </HeroText>
-            <HeroText type="keyword" index={3}>
+            <HeroText type="keyword" index={2}>
                 <span class="text-primary-500">Open-source Contributor</span>
                 <span class="inline-block sm:hidden">&</span>
                 <span class="hidden sm:inline-block">and</span>
             </HeroText>
-            <HeroText type="keyword" index={4}>
+            <HeroText type="keyword" index={3}>
                 <span class="text-primary-500">Dreamer</span>.
             </HeroText>
         </div>

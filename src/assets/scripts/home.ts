@@ -66,18 +66,6 @@ const animateSplash = () => {
 };
 
 const animateHero = () => {
-    gsap.to("#hero #hero-text", {
-        opacity: 0.5,
-        scale: 0.99,
-        duration: 0.3,
-        stagger: 0.2,
-        scrollTrigger: {
-            trigger: "#hero",
-            start: "top top",
-            end: "bottom +25%",
-            scrub: true,
-        },
-    });
     const particleRotation = gsap.to("#hero #hero-particle", {
         rotation: 360,
         repeat: -1,
@@ -93,37 +81,11 @@ const animateHero = () => {
             start: "top top",
             end: "center top",
             scrub: true,
-            onEnter: () => particleRotation.timeScale(0.75),
+            onEnter: () => particleRotation.timeScale(0.5),
             onLeave: () => particleRotation.timeScale(1),
-            onEnterBack: () => particleRotation.timeScale(0.75),
+            onEnterBack: () => particleRotation.timeScale(0.5),
             onLeaveBack: () => particleRotation.timeScale(1),
         },
-    });
-};
-
-const animateTechnologies = () => {
-    const technologyItemElements = document.querySelectorAll(
-        "#technologies #technology-item",
-    )!;
-    technologyItemElements.forEach((itemElement) => {
-        gsap.fromTo(
-            itemElement,
-            {
-                opacity: 0.25,
-                translateY: "2rem",
-            },
-            {
-                opacity: 1,
-                translateY: 0,
-                duration: 0.3,
-                scrollTrigger: {
-                    trigger: itemElement,
-                    start: "top bottom",
-                    end: "bottom +=80%",
-                    scrub: true,
-                },
-            },
-        );
     });
 };
 
@@ -219,7 +181,6 @@ gsap.registerPlugin(ScrollTrigger);
 document.addEventListener("DOMContentLoaded", () => {
     animateSplash();
     animateHero();
-    animateTechnologies();
     animateProjects();
 });
 

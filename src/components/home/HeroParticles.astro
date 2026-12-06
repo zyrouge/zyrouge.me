@@ -3,23 +3,34 @@ import { Icon } from "astro-icon/components";
 ---
 
 <div class="relative h-full">
-    <div class="absolute right-32 top-[25%]">
+    <div class="absolute right-40 top-[15%]">
         <div class="hidden xl:block text-primary-500" id="hero-particle">
             <Icon name="mdi:asterisk" />
         </div>
     </div>
-    <div class="absolute right-0 top-[35%]">
-        <div class="hidden lg:block" id="hero-particle">
+    <div class="absolute right-0 top-[40%]">
+        <div class="hidden xl:block" id="hero-particle">
             <Icon name="mdi:square" />
         </div>
     </div>
-    <div class="absolute right-52 top-[50%]">
-        <div class="hidden xl:block" id="hero-particle">
+    <div class="absolute right-92 top-[35%]">
+        <div class="hidden 2xl:block" id="hero-particle">
             <Icon name="mdi:triangle" />
         </div>
     </div>
-    <div class="absolute right-16 top-[60%]">
-        <div class="hidden lg:block text-primary-500" id="hero-particle">
+    <div class="absolute right-44 top-[60%]">
+        <div class="hidden xl:block text-primary-500" id="hero-particle">
+            <Icon name="mdi:plus" />
+        </div>
+    </div>
+
+    <div class="absolute -z-1 right-80 top-[25%]">
+        <div class="hero-particle-large hidden xl:block" id="hero-particle">
+            <Icon name="mdi:asterisk" />
+        </div>
+    </div>
+    <div class="absolute -z-1 right-0 top-[-50%]">
+        <div class="hero-particle-large hidden xl:block" id="hero-particle">
             <Icon name="mdi:plus" />
         </div>
     </div>
@@ -29,6 +40,10 @@ import { Icon } from "astro-icon/components";
     @reference "~/assets/styles.css";
 
     #hero-particle {
-        @apply text-[5rem] aspect-square;
+        @apply text-[10rem] aspect-square;
+    }
+
+    #hero-particle.hero-particle-large {
+        @apply text-secondary-950 text-[48rem];
     }
 </style>

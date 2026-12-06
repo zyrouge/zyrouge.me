@@ -58,6 +58,14 @@ export class StaticAssets {
     static postgresql = `${images}/postgresql.svg`;
     static intellijIdea = `${images}/intellij-idea.svg`;
     static dbeaver = `${images}/dbeaver.svg`;
+    static redis = `${images}/redis.svg`;
+    static symphonyMini = `${images}/symphony-mini.svg`;
+    static beizeMini = `${images}/beize-mini.svg`;
+    static phoMini = `${images}/pho-mini.svg`;
+    static phraseyMini = `${images}/phrasey-mini.svg`;
+    static symphonyScreenshots = `${images}/symphony-screenshots.png`;
+    static phoBanner = `${images}/pho-banner.png`;
+    static beizeBanner = `${images}/beize-banner.png`;
 }
 
 export class ExternalAssets {}

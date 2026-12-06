@@ -1,0 +1,27 @@
+---
+import { ExternalUrls } from "@/core/urls";
+---
+
+<div class="u-container w-full u-flex justify-between! overflow-clip">
+    <div class="py-24 sm:py-32">
+        <p class="pb-0.5">I'm open for various opportunities!</p>
+        <p class="pb-4">Feel free to reach out to me via</p>
+        <a
+            href={ExternalUrls.mail}
+            class="text-primary-500 text-2xl sm:text-5xl font-bold hover:underline"
+        >
+            {ExternalUrls.mail.replace(/^mailto:/, "")}
+        </a>
+    </div>
+    <div class="hidden lg:block relative">
+        <div class="[clip-path:circle()]">
+            <a href={ExternalUrls.github}>
+                <img
+                    src="https://avatars.githubusercontent.com/u/50770114"
+                    class="h-56 w-auto"
+                />
+            </a>
+        </div>
+        <div class="absolute -z-1 inset-0 h-56 w-56 scale-250 bg-primary-950/50 blur-3xl rounded-full"></div>
+    </div>
+</div>

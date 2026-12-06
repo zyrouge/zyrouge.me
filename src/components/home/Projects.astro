@@ -3,38 +3,48 @@ import { StaticAssets } from "@/core/urls";
 import ProjectItem from "@/components/home/ProjectItem.astro";
 ---
 
-<div class="pt-4" id="projects">
-    <ProjectItem
-        name="Symphony"
-        link="https://zyrouge.github.io/symphony"
-        description="🎵 A lightweight, elegant music player that enhances your offline music experience."
-        image={StaticAssets.symphony}
-        tags={["android", "kotlin", "compose", "music"]}
-        backgroundColor="bg-purple-500"
-        stars={1700}
-    />
-    <ProjectItem
-        name="Phrasey"
-        link="https://zyrouge.github.io/phrasey"
-        description="A full-blown i18n build system."
-        image={StaticAssets.phrasey}
-        tags={["nodejs", "i18n"]}
-        backgroundColor="bg-neutral-900"
-    />
-    <ProjectItem
-        name="Beize"
-        link="https://zyrouge.github.io/beize"
-        description="A highly dynamic embeddable scripting language."
-        image={StaticAssets.beize}
-        tags={["dart", "programming-language", "interpreter"]}
-        backgroundColor="bg-emerald-500"
-    />
-    <ProjectItem
-        name="Pho"
-        link="https://github.com/zyrouge/pho"
-        description="An AppImage Manager for Linux."
-        image={StaticAssets.pho}
-        tags={["go", "linux"]}
-        backgroundColor="bg-blue-400"
-    />
+<div class="u-container u-container-h" id="projects">
+    <p class="text-3xl font-black">Some of my projects</p>
+    <div class="pt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="flex flex-col gap-4">
+            <ProjectItem
+                name="Symphony"
+                link="https://zyrouge.github.io/symphony"
+                description="🎵 A lightweight, elegant music player that enhances your offline music experience."
+                image={StaticAssets.symphonyMini}
+                secondaryImage={StaticAssets.symphonyScreenshots}
+                tags={["android", "kotlin", "compose", "music"]}
+                backgroundColor="bg-purple-500"
+                stars={1700}
+            />
+            <ProjectItem
+                name="Phrasey"
+                link="https://zyrouge.github.io/phrasey"
+                description="A full-blown i18n build system."
+                image={StaticAssets.phraseyMini}
+                tags={["nodejs", "i18n"]}
+                backgroundColor="bg-neutral-800"
+            />
+        </div>
+        <div class="flex flex-col gap-4">
+            <ProjectItem
+                name="Beize"
+                link="https://zyrouge.github.io/beize"
+                description="A highly dynamic embeddable scripting language."
+                image={StaticAssets.beizeMini}
+                secondaryImage={StaticAssets.beizeBanner}
+                tags={["dart", "programming-language", "interpreter"]}
+                backgroundColor="bg-emerald-500"
+            />
+            <ProjectItem
+                name="Pho"
+                link="https://github.com/zyrouge/pho"
+                description="An AppImage Manager for Linux."
+                image={StaticAssets.phoMini}
+                secondaryImage={StaticAssets.phoBanner}
+                tags={["go", "linux"]}
+                backgroundColor="bg-blue-500"
+            />
+        </div>
+    </div>
 </div>

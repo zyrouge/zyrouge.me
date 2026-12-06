@@ -1,26 +1,23 @@
 ---
 interface Props {
     name: string;
-    type: string;
     image: string;
     shrinkImage?: boolean;
 }
 
-const { name, type, image, shrinkImage } = Astro.props;
+const { name, image, shrinkImage } = Astro.props;
 ---
 
 <div id="technology-item">
-    <div class="u-flex gap-4 px-4 py-2 bg-secondary-950 border border-secondary-900">
+    <div class="u-flex gap-2 px-2 py-1 bg-secondary-950 border border-secondary-900">
         <img
-            class={`h-auto ${shrinkImage ? "w-6" : "w-8"}`}
+            class={`h-auto ${shrinkImage ? "w-4" : "w-5"} aspect-square`}
             src={image}
             alt={`${name}'s logo`}
             loading="lazy"
         />
-        <p class="self-stretch w-px bg-secondary-900"></p>
         <div class="w-full">
             <p>{name}</p>
-            <p class="text-secondary-400 text-sm">{type}</p>
         </div>
     </div>
 </div>

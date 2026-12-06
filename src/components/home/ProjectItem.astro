@@ -8,62 +8,89 @@ interface Props {
     description: string;
     link: string;
     image: string;
+    secondaryImage?: string;
     tags: string[];
     backgroundColor: string;
     stars?: number;
 }
 
-const { name, description, link, image, tags, backgroundColor, stars } =
-    Astro.props;
+const {
+    name,
+    description,
+    link,
+    image,
+    secondaryImage,
+    tags,
+    backgroundColor,
+    stars,
+} = Astro.props;
 ---
 
-<div
-    class:list={[
-        "u-container min-h-screen u-flex pt-28 md:pt-32 pb-16 md:pb-32 u-flex flex-col!",
-        backgroundColor,
-    ]}
-    id="project-item"
->
-    <img
-        class="max-h-[40%] max-w-[80%] sm:max-w-[40%]"
-        id="project-item-logo"
-        src={image}
-        alt={`${name}'s logo`}
-        loading="lazy"
-    />
-    <div class="block h-10" id="project-item-spacer"></div>
-    <p
-        class="text-lg text-center"
-        id="project-item-description"
-        set:html={Utils.renderSimpleMarkdown(description)}
-    />
-    <div
-        class="mt-1 u-flex flex-wrap gap-x-2 gap-y-1"
-        id="project-item-link-container"
-    >
-        <a
-            class="group border-b border-white/30 hover:border-white transition duration-200"
-            href={link}
-            target="_blank"
-        >
-            {link}
-            <Icon
-                class="inline-block text-white/75 group-hover:text-white transition duration-200"
-                name="mdi:arrow-top-right"
-            />
-        </a>
-        {stars && (
-            <p class="text-center text-yellow-400">
-                <Icon name="mdi:star" class="inline-block -translate-y-0.5" />
-                {sugar.Number.abbr(stars, 1)}+
-            </p>
-        )}
+<div class="border border-secondary-900 bg-secondary-950 p-4 overflow-clip">
+    <div class="w-16 h-16 z-0 relative">
+        <img
+            class="rounded-md"
+            id="project-item-logo"
+            src={image}
+            alt={`${name}'s logo`}
+            loading="lazy"
+        />
+        <div
+            class:list={[
+                "absolute inset-0 -z-1 scale-150 blur-3xl",
+                backgroundColor,
+            ]}
+        ></div>
     </div>
-    <div class="mt-1.5" id="project-item-tags-container">
-        <div class="u-flex flex-wrap gap-x-2 gap-y-1 text-white hover:text-white transition duration-200">
-            {tags.map((x) => (
-                <p>#{x}</p>
-            ))}
+    <div class="relative pt-4 z-1">
+        <p class="text-3xl font-black" id="project-item-title">
+            {name}
+        </p>
+        <p
+            class="pt-2"
+            id="project-item-description"
+            set:html={Utils.renderSimpleMarkdown(description)}
+        />
+        <div
+            class="pt-2 flex items-center flex-wrap gap-x-2 gap-y-1"
+            id="project-item-link-container"
+        >
+            <a
+                class="group border-b border-white/30 hover:border-white transition duration-200"
+                href={link}
+                target="_blank"
+            >
+                {link}
+                <Icon
+                    class="inline-block text-white/75 group-hover:text-white transition duration-200"
+                    name="mdi:arrow-top-right"
+                />
+            </a>
+            {stars && (
+                <p class="text-center text-yellow-400">
+                    <Icon
+                        name="mdi:star"
+                        class="inline-block -translate-y-0.5"
+                    />
+                    {sugar.Number.abbr(stars, 1)}+
+                </p>
+            )}
+        </div>
+        <div class="pt-2" id="project-item-tags-container">
+            <div class="flex flex-wrap gap-x-2 gap-y-1 text-white hover:text-white transition duration-200">
+                {tags.map((x) => (
+                    <p>{`#${x}`}</p>
+                ))}
+            </div>
         </div>
     </div>
+    {secondaryImage && (
+        <div class="pt-3">
+            <img
+                class="w-full h-auto rounded-md"
+                src={secondaryImage}
+                alt={`${name}'s secondary image`}
+            />
+        </div>
+    )}
 </div>
