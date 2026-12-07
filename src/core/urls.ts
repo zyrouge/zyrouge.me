@@ -66,6 +66,7 @@ export class StaticAssets {
     static symphonyScreenshots = `${images}/symphony-screenshots.png`;
     static phoBanner = `${images}/pho-banner.png`;
     static beizeBanner = `${images}/beize-banner.png`;
+    static github = `${images}/github.svg`;
 }
 
 export class ExternalAssets {}

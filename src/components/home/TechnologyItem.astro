@@ -12,7 +12,7 @@ const { name, image, shrinkImage } = Astro.props;
     <div class="u-flex gap-2 px-2 py-1 bg-secondary-950 border border-secondary-900">
         <img
             class:list={[
-                "h-auto aspect-square grayscale opacity-75 lg:grayscale-0 lg:opacity-100",
+                "h-auto aspect-square filter-[sepia(100%)_saturate(50%)_hue-rotate(275deg)] opacity-50 lg:filter-none lg:opacity-100",
                 shrinkImage ? "w-4" : "w-5",
             ]}
             src={image}

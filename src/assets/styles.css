@@ -101,11 +101,11 @@ hr {
         &::after {
             content: "§";
 
-            @apply text-transparent cursor-pointer pl-3 transition duration-150;
+            @apply text-transparent cursor-pointer pl-3 transition duration-200;
         }
 
         &:hover::after {
-            @apply text-primary-900;
+            @apply text-primary-950;
         }
 
         &[data-active]::after {
@@ -140,7 +140,7 @@ hr {
     }
 
     a {
-        @apply text-primary-500 hover:bg-primary-500 hover:text-white;
+        @apply text-primary-500 hover:text-primary-600 transition duration-200;
     }
 
     pre,
