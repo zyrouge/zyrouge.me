@@ -1,55 +1,79 @@
 ---
 import { StaticAssets } from "@/core/urls";
 import ProjectItem from "@/components/home/ProjectItem.astro";
+
+type ProjectItemData = Parameters<typeof ProjectItem>[0];
+
+const projects = {
+    symphony: {
+        name: "Symphony",
+        link: "https://zyrouge.github.io/symphony",
+        description:
+            "🎵 A lightweight, elegant music player that enhances your offline music experience.",
+        image: StaticAssets.symphonyMini,
+        secondaryImage: StaticAssets.symphonyScreenshots,
+        tags: ["Android", "Kotlin", "Compose", "Music"],
+        backgroundColor: "bg-purple-500",
+        stars: 1700,
+    },
+    beize: {
+        name: "Beize",
+        link: "https://zyrouge.github.io/beize",
+        description: "A highly dynamic embeddable scripting language.",
+        image: StaticAssets.beizeMini,
+        secondaryImage: StaticAssets.beizeBanner,
+        tags: ["Dart", "Programming Language", "Compiler", "Interpreter"],
+        backgroundColor: "bg-emerald-500",
+    },
+    pho: {
+        name: "Pho",
+        link: "https://github.com/zyrouge/pho",
+        description: "An AppImage Manager for Linux.",
+        image: StaticAssets.phoMini,
+        secondaryImage: StaticAssets.phoBanner,
+        tags: ["Go", "Linux"],
+        backgroundColor: "bg-blue-500",
+    },
+    phrasey: {
+        name: "Phrasey",
+        link: "https://github.com/zyrouge/phrasey",
+        description: "A full-blown i18n build system.",
+        image: StaticAssets.phraseyMini,
+        tags: ["Node.js", "i18n"],
+        backgroundColor: "bg-neutral-800",
+    },
+} satisfies Record<string, ProjectItemData>;
+
+const listLayout = [
+    projects.symphony,
+    projects.beize,
+    projects.pho,
+    projects.phrasey,
+] satisfies ProjectItemData[];
+
+const gridLayout = {
+    left: [projects.symphony, projects.phrasey],
+    right: [projects.beize, projects.pho],
+} satisfies Record<"left" | "right", ProjectItemData[]>;
 ---
 
 <div class="u-container u-container-h" id="projects">
     <p class="text-3xl font-black">Some of my projects</p>
-    <div class="pt-5 grid grid-cols-1 md:grid-cols-2 gap-4">
+    <div class="pt-5 flex xl:hidden flex-col gap-4">
+        {listLayout.map((project) => (
+            <ProjectItem {...project} />
+        ))}
+    </div>
+    <div class="pt-5 hidden xl:grid grid-cols-1 md:grid-cols-2 gap-4">
         <div class="flex flex-col gap-4">
-            <ProjectItem
-                name="Symphony"
-                link="https://zyrouge.github.io/symphony"
-                description="🎵 A lightweight, elegant music player that enhances your offline music experience."
-                image={StaticAssets.symphonyMini}
-                secondaryImage={StaticAssets.symphonyScreenshots}
-                tags={["Android", "Kotlin", "Compose", "Music"]}
-                backgroundColor="bg-purple-500"
-                stars={1700}
-            />
-            <ProjectItem
-                name="Phrasey"
-                link="https://zyrouge.github.io/phrasey"
-                description="A full-blown i18n build system."
-                image={StaticAssets.phraseyMini}
-                tags={["Node.js", "i18n"]}
-                backgroundColor="bg-neutral-800"
-            />
+            {gridLayout.left.map((project) => (
+                <ProjectItem {...project} />
+            ))}
         </div>
         <div class="flex flex-col gap-4">
-            <ProjectItem
-                name="Beize"
-                link="https://zyrouge.github.io/beize"
-                description="A highly dynamic embeddable scripting language."
-                image={StaticAssets.beizeMini}
-                secondaryImage={StaticAssets.beizeBanner}
-                tags={[
-                    "Dart",
-                    "Programming Language",
-                    "Compiler",
-                    "Interpreter",
-                ]}
-                backgroundColor="bg-emerald-500"
-            />
-            <ProjectItem
-                name="Pho"
-                link="https://github.com/zyrouge/pho"
-                description="An AppImage Manager for Linux."
-                image={StaticAssets.phoMini}
-                secondaryImage={StaticAssets.phoBanner}
-                tags={["Go", "Linux"]}
-                backgroundColor="bg-blue-500"
-            />
+            {gridLayout.right.map((project) => (
+                <ProjectItem {...project} />
+            ))}
         </div>
     </div>
 </div>
