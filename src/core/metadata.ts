@@ -12,7 +12,7 @@ export class Metadata {
 
     static defaultMeta = {
         author: `${Metadata.author}, ${Metadata.mail}`,
-        "og:image": "/banner.png",
+        "og:image": "/icon.png",
         "og:type": "website",
         robots: "all",
         "theme-color": "#d946ef",
