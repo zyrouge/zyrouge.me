@@ -27,7 +27,7 @@
 
     --font-sans: var(--font-inter);
     --font-mono: var(--font-roboto-mono);
-    --font-serif: var(--font-playfair-display);
+    --font-serif: var(--font-old-standard-tt);
 }
 
 ::selection {
