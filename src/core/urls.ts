@@ -14,7 +14,7 @@ export class ExternalUrls {
     static ghRepo = `${ExternalUrls.github}/${domain}`;
     static ghRepoMainBranch = `${ExternalUrls.ghRepo}/blob/main`;
     static ghRepoLicense = `${ExternalUrls.ghRepo}/blob/main/LICENSE`;
-    static ghRepoContentLicense = `${ExternalUrls.ghRepo}/blob/main/src/content/articles/LICENSE`;
+    static ghRepoContentLicense = `${ExternalUrls.ghRepo}/blob/main/src/content/LICENSE`;
 
     static ghRepoFileUrl(filepath: string) {
         return `${ExternalUrls.ghRepoMainBranch}/blob/main/${filepath}`;
