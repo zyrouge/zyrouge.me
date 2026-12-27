@@ -27,7 +27,7 @@
 
     --font-sans: var(--font-inter);
     --font-mono: var(--font-roboto-mono);
-    --font-serif: var(--font-old-standard-tt);
+    --font-serif: var(--font-playfair-display);
 }
 
 ::selection {
@@ -96,7 +96,7 @@ hr {
     h4,
     h5,
     h6 {
-        @apply border-b border-secondary-900 mt-8 font-normal;
+        @apply mt-10 mb-4 font-bold;
 
         &::after {
             content: "§";
@@ -105,7 +105,7 @@ hr {
         }
 
         &:hover::after {
-            @apply text-primary-950;
+            @apply text-secondary-800;
         }
 
         &[data-active]::after {
@@ -114,25 +114,21 @@ hr {
     }
 
     h1 {
-        @apply text-3xl font-bold pb-2;
+        @apply text-3xl;
     }
 
     h2 {
-        @apply text-2xl font-bold pb-2;
+        @apply text-2xl;
     }
 
     h3 {
-        @apply text-xl font-bold pb-1;
-    }
-
-    h4 {
-        @apply font-bold pb-1;
+        @apply text-xl;
     }
 
     h4,
     h5,
     h6 {
-        @apply font-bold text-lg pb-1;
+        @apply text-lg;
     }
 
     p {
@@ -174,7 +170,15 @@ hr {
     }
 
     blockquote {
-        @apply border-l-2 border-primary-500 pl-4;
+        @apply border-l-2 border-primary-500 pl-4 py-2 bg-secondary-950;
+    }
+
+    blockquote > :first-child {
+        @apply mt-0;
+    }
+
+    blockquote > :last-child {
+        @apply mb-0;
     }
 
     ol {
@@ -194,12 +198,6 @@ hr {
         @apply text-secondary-500;
     }
 
-    h1,
-    h2,
-    h3,
-    h4,
-    h5,
-    h6,
     p,
     table,
     hr,

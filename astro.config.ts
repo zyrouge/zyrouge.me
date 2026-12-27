@@ -24,8 +24,8 @@ export default defineConfig({
         },
         {
             provider: fontProviders.google(),
-            name: "Old Standard TT",
-            cssVariable: "--font-old-standard-tt",
+            name: "Playfair Display",
+            cssVariable: "--font-playfair-display",
             weights: ["400"],
         },
     ],
