@@ -1,6 +1,7 @@
 ---
 title: Are insecurities worth hiding?
 description: Why one should never hide their insecurities.
+author: Zyrouge
 category: raining-thoughts
 tags: [philosophy, life]
 time: 2022-03-30T13:11:00.000Z

@@ -1,6 +1,7 @@
 ---
 title: Life's Paradox
 description: The uncertainty of human emotions and existence.
+author: Zyrouge
 category: raining-thoughts
 tags: [philosophy, life]
 time: 2022-05-05T14:45:00.000Z

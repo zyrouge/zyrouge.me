@@ -14,24 +14,25 @@ const { article } = Astro.props;
 
 <a
     class:list={[
-        "group px-4 py-2",
+        "group px-3 py-2",
         "bg-secondary-950 hover:bg-primary-500",
         "border border-secondary-900 hover:border-primary-500",
     ]}
     href={Routes.articles.constructRead(article.id)}
 >
-    <p class="text-xs pb-1">
+    <p class="text-xs pb-1 text-secondary-400 group-hover:text-white">
+        <span class="text-primary-500 group-hover:text-white">
+            {article.data.author}
+        </span>
+        <span>/</span>
         <time
             id="article-time"
-            class="text-primary-500 group-hover:text-white"
             datetime={article.data.time.toISOString()}
             title={sugar.Date.full(article.data.time)}
         >
             {sugar.Date.format(article.data.time)}
         </time>
-        <span class="text-secondary-400 group-hover:text-white">
-            / {Article.getReadingTime(article.body ?? "")} mins. read
-        </span>
+        <span>/ {Article.getReadingTime(article.body ?? "")} mins. read</span>
     </p>
 
     <p class="pb-0.5">{article.data.title}</p>

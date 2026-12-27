@@ -1,6 +1,7 @@
 ---
 title: Publishing my first app on Play Store!
 description: My experience on developing and publishing my first app on Play Store.
+author: Zyrouge
 category: blog
 tags: [first-app, play-store]
 time: 2023-11-29T14:10:08.701Z

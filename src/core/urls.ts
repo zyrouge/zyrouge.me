@@ -15,9 +15,14 @@ export class ExternalUrls {
     static ghRepoMainBranch = `${ExternalUrls.ghRepo}/blob/main`;
     static ghRepoLicense = `${ExternalUrls.ghRepo}/blob/main/LICENSE`;
     static ghRepoContentLicense = `${ExternalUrls.ghRepo}/blob/main/content/LICENSE`;
+    static ghProfileImage = "https://avatars.githubusercontent.com/u/50770114";
 
     static ghRepoFileUrl(filepath: string) {
-        return `${ExternalUrls.ghRepoMainBranch}/blob/main/${filepath}`;
+        return `${ExternalUrls.ghRepoMainBranch}/${filepath}`;
+    }
+
+    static ghRepoFileRawUrl(filepath: string) {
+        return `${ExternalUrls.ghRepoFileUrl(filepath)}?raw=true`;
     }
 
     static ghRepoFileHistoryUrl(filepath: string) {

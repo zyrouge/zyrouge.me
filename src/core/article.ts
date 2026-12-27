@@ -1,9 +1,11 @@
 import { z } from "astro/zod";
 import { getCollection, getEntry, type CollectionEntry } from "astro:content";
+import { ExternalUrls } from "./urls";
 
 export const ArticleSchema = z.object({
     title: z.string(),
     description: z.string(),
+    author: z.string(),
     category: z.string(),
     tags: z.array(z.string()),
     time: z.date(),
@@ -30,5 +32,11 @@ export class Article {
 
     static getReadingTime(body: string) {
         return Math.ceil(body.split(/\s+/g).length / 200);
+    }
+
+    static getAuthorIconUrl(author: string) {
+        if (author === "Zyrouge") {
+            return ExternalUrls.ghProfileImage;
+        }
     }
 }

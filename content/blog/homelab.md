@@ -1,6 +1,7 @@
 ---
 title: Preparing my Homelab!
 description: About my homelab configuration and the services I run on it.
+author: Zyrouge
 category: blog
 tags: [homelab]
 time: 2025-03-23T11:49:20.107Z

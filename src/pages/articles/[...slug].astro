@@ -5,6 +5,7 @@ import { Article } from "@/core/article";
 import type { HeadMetadata } from "@/core/metadata";
 import Base from "@/layouts/Base.astro";
 import { render } from "astro:content";
+import { Icon } from "astro-icon/components";
 
 interface Props {
     slug: string;
@@ -21,7 +22,7 @@ const { slug } = Astro.params;
 
 const article = (await Article.getEntry(slug))!;
 const {
-    data: { title, description, category, tags, time: _time, keywords },
+    data: { title, description, author, category, tags, time: _time, keywords },
     body,
     filePath,
 } = article;
@@ -37,51 +38,84 @@ const head: HeadMetadata = {
     },
 };
 
+const authorIconUrl = Article.getAuthorIconUrl(author);
 const time = new Date(_time);
 const readingTime = Article.getReadingTime(body ?? "");
+const fileSourceUrl = ExternalUrls.ghRepoFileUrl(filePath ?? "");
+const fileRawUrl = ExternalUrls.ghRepoFileRawUrl(filePath ?? "");
 const fileHistoryUrl = ExternalUrls.ghRepoFileHistoryUrl(filePath ?? "");
 ---
 
 <Base head={head}>
     <div>
         <hr />
-
         <div class="u-container u-container-h">
             <article>
                 <div class="mb-4">
                     <p class="mb-2 text-3xl font-bold">{title}</p>
                     <p class="mb-2">{description}</p>
-
+                    <div class="mb-2 flex items-center gap-2 text-sm">
+                        {authorIconUrl && (
+                            <img
+                                src={authorIconUrl}
+                                alt={author}
+                                class="rounded-full overflow-clip h-6 w-auto"
+                            />
+                        )}
+                        <p>{author}</p>
+                    </div>
                     <p class="text-sm mb-2 text-secondary-400">
                         {[category, ...tags].map((x) => `#${x}`).join(" ")}
                     </p>
-                    <p class="text-xs mb-2">
-                        <a href={fileHistoryUrl}>
+                    <div class="flex items-center mb-2 gap-2">
+                        <div class="text-xs text-secondary-400">
                             <time
-                                class="text-primary-500"
                                 id="article-time"
                                 datetime={time.toISOString()}
                                 title={sugar.Date.full(time)}
                             >
                                 {sugar.Date.format(time)}
                             </time>
-                        </a>
-                        <span class="text-secondary-400">
-                            / {readingTime} mins. read
-                        </span>
-                    </p>
+                            <span>/ {readingTime} mins. read</span>
+                        </div>
+                        <div>
+                            <a
+                                class="text-lg text-secondary-400 hover:text-primary-500 transition duration-200"
+                                href={fileSourceUrl}
+                                title="View source"
+                            >
+                                <Icon name="mdi:file-document-edit" />
+                            </a>
+                        </div>
+                        <div>
+                            <a
+                                class="text-lg text-secondary-400 hover:text-primary-500 transition duration-200"
+                                href={fileRawUrl}
+                                title="View raw file"
+                            >
+                                <Icon name="mdi:file-code" />
+                            </a>
+                        </div>
+                        <div>
+                            <a
+                                class="text-lg text-secondary-400 hover:text-primary-500 transition duration-200"
+                                href={fileHistoryUrl}
+                                title="View file history"
+                            >
+                                <Icon name="mdi:source-branch" />
+                            </a>
+                        </div>
+                    </div>
                 </div>
-
                 <hr />
-
-                <div class="lg:grid lg:grid-cols-4 lg:gap-12">
-                    <aside class="mt-8 lg:col-span-1">
-                        <div class="lg:sticky lg:top-6">
+                <div class="xl:grid xl:grid-cols-4 xl:gap-12">
+                    <aside class="mt-8 hidden xl:block xl:col-span-1">
+                        <div class="sticky top-6">
                             <p class="text-lg font-bold mb-2">
                                 Table of contents
                             </p>
                             <ul
-                                class="lg:max-h-[85vh] lg:overflow-y-auto"
+                                class="max-h-[85vh] overflow-y-auto"
                                 id="headings"
                             >
                                 {headings.map((x) => (
@@ -89,7 +123,7 @@ const fileHistoryUrl = ExternalUrls.ghRepoFileHistoryUrl(filePath ?? "");
                                         class:list={[
                                             "cursor-pointer px-4 py-2 hover:bg-secondary-950",
                                             "border-l-2 border-secondary-900",
-                                            "data-active:lg:bg-secondary-950 data-active:lg:border-primary-500",
+                                            "data-active:bg-secondary-950 data-active:border-primary-500",
                                         ]}
                                         data-hid={x.slug}
                                     >
@@ -99,9 +133,8 @@ const fileHistoryUrl = ExternalUrls.ghRepoFileHistoryUrl(filePath ?? "");
                             </ul>
                         </div>
                     </aside>
-
                     <div
-                        class="u-stylify lg:row-start-1 lg:col-start-1 lg:col-span-3"
+                        class="u-stylify xl:row-start-1 xl:col-start-1 xl:col-span-3"
                         id="content"
                     >
                         <Content />
