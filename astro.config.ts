@@ -26,7 +26,7 @@ export default defineConfig({
             provider: fontProviders.google(),
             name: "Old Standard TT",
             cssVariable: "--font-old-standard-tt",
-            weights: ["400", "700", "900"],
+            weights: ["400"],
         },
     ],
     output: "static",
